@@ -1,6 +1,6 @@
 package com.example.practico2.modelo.vista;
 
-iimport androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.app.AppCompatActivity;
 import androidx.lifecycle.ViewModelProvider;
 
 import android.content.Intent;
