@@ -1,5 +1,6 @@
 package com.example.practico2.modelo.vista;
 
+
 import androidx.appcompat.app.AppCompatActivity;
 import android.os.Bundle;
 
@@ -15,14 +16,25 @@ public class DetalleActivity extends AppCompatActivity {
         binding = ActivityDetalleBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
 
-        // Recibir datos del intent
+
+
         String titulo = getIntent().getStringExtra("titulo");
         String autor = getIntent().getStringExtra("autor");
-        int anio = getIntent().getIntExtra("anio", 0);
+        String fecha = getIntent().getStringExtra("fecha");
+        int paginas = getIntent().getIntExtra("paginas", 0);
+        String resumen = getIntent().getStringExtra("resumen");
 
-        // Mostrar en la UI
+
+        int imagenResId = getIntent().getIntExtra("imagen", 0);
+        if (imagenResId != 0) {
+            binding.ivPortada.setImageResource(imagenResId);
+        }
+
+
         binding.tvTitulo.setText("Título: " + titulo);
         binding.tvAutor.setText("Autor: " + autor);
-        binding.tvAnio.setText("Año: " + anio);
+        binding.tvFecha.setText("Fecha de publicación: " + fecha);
+        binding.tvPaginas.setText("Páginas: " + paginas);
+        binding.tvResumen.setText("Resumen: " + resumen);
     }
 }
